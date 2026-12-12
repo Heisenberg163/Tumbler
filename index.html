@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbler</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Tumbler</h1>
+  <nav id="levels" aria-label="Safes"></nav>
+  <div class="toggles">
+    <button id="mute" type="button"></button>
+    <button id="flash" type="button"></button>
+  </div>
+</header>
+<main>
+  <p id="status" aria-live="polite"></p>
+  <svg id="dial" role="img" aria-label="Combination dial"></svg>
+  <ol id="pins" aria-label="Pins set"></ol>
+  <p id="hint"></p>
+</main>
+<section id="result" class="overlay" hidden>
+  <div class="card" role="dialog" aria-labelledby="r-title">
+    <h2 id="r-title"></h2>
+    <dl>
+      <dt>Time</dt><dd id="r-time"></dd>
+      <dt>Wrong reversals</dt><dd id="r-misses"></dd>
+      <dt>Best time</dt><dd id="r-best"></dd>
+    </dl>
+    <div class="actions">
+      <button id="replay" type="button">Crack it again</button>
+      <button id="next" type="button" class="primary">Next safe</button>
+    </div>
+  </div>
+</section>
+<section id="start" class="overlay">
+  <div class="card">
+    <h2>Crack the combination by ear</h2>
+    <p>Turn the dial and listen. A deep thunk means you are on a pin. Reverse right there to set it.</p>
+    <div class="actions"><button id="begin" type="button" class="primary">Start listening</button></div>
+  </div>
+</section>
+<script src="js/levels.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/dial.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

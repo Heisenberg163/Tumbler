@@ -1,0 +1,114 @@
+:root {
+  --bg: #1f2428;
+  --panel: #272d33;
+  --line: #3b434b;
+  --text: #e6e4dc;
+  --dim: #98a0a6;
+  --steel: #cfd2cd;
+  --ink: #1b1e22;
+  --red: #b8382c;
+  --brass: #b99a52;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+h1 {
+  margin: 0;
+  font: 700 1.4rem Georgia, "Times New Roman", serif;
+  letter-spacing: 0.04em;
+  color: var(--brass);
+}
+nav { display: flex; gap: 0.4rem; flex: 1; }
+.toggles { display: flex; gap: 0.4rem; }
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--brass); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+button[aria-current="true"] { border-color: var(--brass); color: var(--brass); }
+button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.primary { background: var(--brass); border-color: var(--brass); color: var(--ink); font-weight: 600; }
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+#status { margin: 0; min-height: 1.6em; font: 600 1.15rem Georgia, serif; }
+#dial {
+  width: min(88vw, 62vh, 440px);
+  aspect-ratio: 1;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+#dial:active { cursor: grabbing; }
+.dial-rim { fill: #121518; stroke: var(--brass); stroke-width: 2; }
+.dial-face { fill: var(--steel); stroke: #8d928c; stroke-width: 1; }
+.tick { stroke: var(--ink); stroke-width: 0.8; }
+.tick.major { stroke-width: 1.6; }
+.num { fill: var(--ink); font: 700 8px ui-monospace, Consolas, monospace; text-anchor: middle; }
+.hub { fill: var(--ink); stroke: var(--brass); stroke-width: 1.5; }
+.readout { fill: var(--brass); font: 700 16px ui-monospace, Consolas, monospace; text-anchor: middle; dominant-baseline: central; }
+.index { fill: var(--red); }
+.labels-off .num, .labels-off .readout { display: none; }
+#dial.pulse .dial-rim { stroke: var(--steel); stroke-width: 6; }
+#dial.open .hub { fill: var(--brass); }
+#pins { display: flex; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+#pins li { width: 14px; height: 14px; border: 2px solid var(--brass); border-radius: 50%; }
+#pins li.set { background: var(--brass); }
+#hint { margin: 0; max-width: 30rem; text-align: center; color: var(--dim); font-size: 0.9rem; }
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(14, 16, 18, 0.9);
+}
+.overlay[hidden] { display: none; }
+.card {
+  width: 100%;
+  max-width: 25rem;
+  padding: 1.4rem 1.6rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-align: center;
+}
+.card h2 { margin: 0 0 0.6rem; font: 700 1.3rem Georgia, serif; color: var(--brass); }
+.card p { margin: 0.4rem 0; color: var(--dim); }
+.card dl { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 1rem; margin: 1rem 0; text-align: left; }
+.card dt { color: var(--dim); }
+.card dd { margin: 0; font-family: ui-monospace, Consolas, monospace; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem; }
+@media (max-width: 520px) {
+  header { padding: 0.7rem; }
+  .toggles { width: 100%; }
+  .toggles button { flex: 1; }
+}
