@@ -18,7 +18,7 @@ Buttons on the top
 
 
 running it:
-just open index.html. no npm, no build, nothing to install, or throw it on github pages
+simply click this: https://heisenberg163.github.io/Tumbler/
 
 stuff thats probably broken:
 * no sound till you tap the start button, browsers are annoying about that
